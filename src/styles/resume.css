@@ -1,0 +1,254 @@
+/* ───────────── The resume page (shared by preview, thumbnails and print) ───────────── */
+
+.resume-page {
+  --rail-w: 1.2in;
+  --rail-gap: 0.16in;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--page-w);
+  min-height: var(--page-h);
+  padding: var(--mt) var(--mr) var(--mb) var(--ml);
+  background: #fff;
+  color: #111;
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  text-align: left;
+  font-kerning: normal;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  /* repeat the margins on every printed page */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.resume-page *,
+.resume-page *::before,
+.resume-page *::after {
+  box-sizing: border-box;
+}
+
+.rp-content {
+  display: flow-root;
+}
+
+.rp-name {
+  margin: 0;
+  font-size: var(--name-fs);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.rp-contacts {
+  margin-top: 0.3em;
+}
+.rp-contacts a {
+  color: inherit;
+  text-decoration: none;
+}
+.rp-sep {
+  white-space: pre-wrap;
+  color: #555;
+}
+
+.rp-section {
+  margin-top: var(--sec-gap);
+}
+.rp-heading {
+  margin: 0 0 calc(var(--sec-gap) * 0.3 + 2pt);
+  font-size: var(--head-fs);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+  break-after: avoid;
+}
+
+.rp-entry {
+  break-inside: avoid;
+}
+.rp-entry + .rp-entry {
+  margin-top: var(--entry-gap);
+}
+.rp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+}
+.rp-title {
+  font-weight: 700;
+}
+.rp-subtitle {
+  font-style: italic;
+}
+.rp-date,
+.rp-loc {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: right;
+}
+.rp-loc {
+  font-style: italic;
+}
+
+/* bullets are real "•" characters (not CSS markers) so they survive copy/paste and ATS text extraction */
+.rp-bullets {
+  margin: 0.15em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rp-bullets li {
+  position: relative;
+  padding-left: 1.2em;
+}
+.rp-dot {
+  position: absolute;
+  left: 0.3em;
+}
+.rp-bullets li + li {
+  margin-top: var(--bullet-gap);
+}
+.kind-list > .rp-bullets {
+  margin-top: 0;
+}
+
+.rp-skill + .rp-skill {
+  margin-top: var(--bullet-gap);
+}
+.rp-text {
+  margin: 0;
+}
+
+/* dates/locations in a left column */
+.dates-left .rp-entry {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+}
+.dates-left .rp-side {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.94em;
+}
+.dates-left .rp-side .rp-date,
+.dates-left .rp-side .rp-loc {
+  white-space: normal;
+  text-align: left;
+}
+.dates-left .rp-side .rp-loc {
+  color: #444;
+}
+.dates-left .rp-main .rp-title,
+.dates-left .rp-main .rp-subtitle {
+  display: block;
+}
+.dates-left .rp-indent {
+  margin-left: calc(var(--rail-w) + var(--rail-gap));
+}
+
+/* ── Classic ── */
+.tpl-classic .rp-header {
+  text-align: center;
+}
+.tpl-classic .rp-heading {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.05em;
+  padding-bottom: 1pt;
+  border-bottom: 0.75pt solid var(--accent);
+}
+
+/* ── Modern ── */
+.tpl-modern .rp-name {
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+.tpl-modern .rp-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-bottom: 2pt;
+  border-bottom: 1.25pt solid var(--accent);
+}
+.tpl-modern .rp-subtitle,
+.tpl-modern .rp-loc {
+  font-style: normal;
+  color: #3a3a3a;
+}
+.tpl-modern .rp-date {
+  color: #3a3a3a;
+}
+
+/* ── Left Rail ── */
+.tpl-rail .rp-header {
+  padding-bottom: 0.5em;
+  border-bottom: 1.5pt solid var(--accent);
+}
+.tpl-rail .rp-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 1pt;
+  border-bottom: 0.5pt solid #9a9a9a;
+}
+.tpl-rail .rp-subtitle {
+  font-style: italic;
+}
+
+/* ── Minimal ── */
+.tpl-minimal .rp-name {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.tpl-minimal .rp-contacts {
+  color: #444;
+}
+.tpl-minimal .rp-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+}
+.tpl-minimal .rp-title {
+  font-weight: 600;
+}
+.tpl-minimal .rp-subtitle,
+.tpl-minimal .rp-loc {
+  font-style: normal;
+  color: #444;
+}
+.tpl-minimal .rp-skill strong {
+  font-weight: 600;
+}
+
+/* clickable preview: see a mistake, click it, fix it */
+.is-clickable [data-f] {
+  cursor: text;
+  border-radius: 2px;
+}
+.is-clickable [data-f]:hover {
+  outline: 1.5px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 1px;
+  background: rgba(37, 99, 235, 0.05);
+}
+
+/* ───────────── Print ───────────── */
+#print-root {
+  display: none;
+}
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  #root {
+    display: none !important;
+  }
+  #print-root {
+    display: block !important;
+  }
+  #print-root .resume-page {
+    min-height: 0;
+  }
+}
+
+.rp-contact {
+  white-space: nowrap;
+}
